@@ -1627,7 +1627,7 @@
 
     function readRegistry() {
       const raw = localStorage.getItem(REGISTRY_KEY);
-      return raw ? JSON.parse(raw) : { documents: {}, sequences: {} };
+      return raw ? JSON.parse(raw) : { documents: {} };
     }
     function writeRegistry(registry) {
       localStorage.setItem(REGISTRY_KEY, JSON.stringify(registry));
@@ -1661,14 +1661,47 @@
       }));
     }
 
-    function createDocument(initialState = null, migrate = false) {
+    function registrationFromDate(date) {
+      const pad = value => String(value).padStart(2, '0');
+      return `${pad(date.getDate())}${pad(date.getMonth() + 1)}${date.getFullYear() + 543}${pad(date.getHours())}${pad(date.getMinutes())}${pad(date.getSeconds())}`;
+    }
+
+    function migrateRegistrationNumbers(registry) {
+      const oldDocuments = Object.values(registry.documents).filter(doc => !/^\d{14}$/.test(doc.id));
+      if (!oldDocuments.length) return;
+      oldDocuments.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+      for (const doc of oldDocuments) {
+        const previousId = doc.id;
+        const date = new Date(doc.createdAt);
+        let id = registrationFromDate(date);
+        while (registry.documents[id]) {
+          date.setSeconds(date.getSeconds() + 1);
+          id = registrationFromDate(date);
+        }
+        registry.documents[id] = { ...doc, id, previousId };
+        delete registry.documents[previousId];
+        if (registry.activeDocumentId === previousId) registry.activeDocumentId = id;
+      }
+      delete registry.sequences;
+      writeRegistry(registry);
+    }
+
+    let creatingDocument = false;
+    async function createDocument(initialState = null, migrate = false) {
+      if (creatingDocument) return;
+      creatingDocument = true;
+      const button = document.getElementById('btnNewDocument');
+      button.disabled = true;
       try {
-        const registry = readRegistry();
-        const year = new Date().getFullYear() + 543;
-        const number = (registry.sequences[year] || 0) + 1;
-        const id = `AVC-${year}-${String(number).padStart(4, '0')}`;
-        const now = new Date().toISOString();
-        registry.sequences[year] = number;
+        let registry, date, id;
+        do {
+          registry = readRegistry();
+          date = new Date();
+          id = registrationFromDate(date);
+          if (!registry.documents[id]) break;
+          await new Promise(resolve => setTimeout(resolve, 1000 - date.getMilliseconds()));
+        } while (true);
+        const now = date.toISOString();
         registry.documents[id] = { id, createdAt: now, updatedAt: now, state: initialState };
         if (migrate) registry.legacyMigrated = true;
         writeRegistry(registry);
@@ -1676,6 +1709,9 @@
       } catch (error) {
         document.getElementById('saveStatus').textContent = 'สร้างทะเบียนไม่สำเร็จ';
         console.error(error);
+      } finally {
+        creatingDocument = false;
+        button.disabled = false;
       }
     }
 
@@ -1696,6 +1732,7 @@
 
     function initializeForm() {
       const registry = readRegistry();
+      migrateRegistrationNumbers(registry);
       const legacyState = readLegacyState();
       if (legacyState && !registry.legacyMigrated) {
         createDocument(legacyState, true);
