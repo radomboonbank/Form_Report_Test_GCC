@@ -1143,6 +1143,21 @@
     .sheet.mobile-view .bottom-grid .sub-table th, .sheet.mobile-view .bottom-grid .sub-table td { padding: 8px; overflow-wrap: anywhere; }
     .sheet.mobile-view .bottom-grid .sub-table .cell-input { width: 100%; min-width: 0; max-width: 100%; font-size: 16px; min-height: 40px; }
 
+  
+    .details-row td { padding: 13px 16px; }
+    .details-label { display: flex; align-items: center; gap: 8px; font-weight: 700; margin-bottom: 7px; color: #244b62; }
+    .details-textarea { display: block; width: 100%; min-height: 95px; padding: 10px 12px; resize: vertical; border: 1px solid #cfdde5; border-radius: 8px; background: #fff; color: #0f172a; font: inherit; }
+    .details-textarea:focus { outline: 2px solid #137580; outline-offset: 1px; }
+    .form-footer-actions { display: flex; justify-content: flex-end; margin-top: 16px; }
+    .form-footer-actions .btn { min-height: 44px; padding: 10px 20px; font-size: .92rem; background: #137580; }
+    .sheet.mobile-view #checklistTable tr.details-row { display: block; padding: 10px; }
+    .sheet.mobile-view #checklistTable tr.details-row td { display: block; }
+    .sheet.mobile-view #checklistTable tr.details-row td::before { content: none; }
+    .sheet.mobile-view .details-textarea { font-size: 16px; min-height: 100px; }
+    .sheet.mobile-view .form-footer-actions .btn { width: 100%; justify-content: center; min-height: 48px; }
+    .jpg-sheet .details-row td { padding: 5px; }
+    .jpg-sheet .details-label { gap: 4px; margin-bottom: 4px; font-size: 10px; }
+    .jpg-sheet .details-row .jpg-value { white-space: pre-wrap; min-height: 24px; border: 1px solid #dce5ea; border-radius: 4px; padding: 5px; }
   </style>
 <!-- Noto Sans Thai font license
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai)
@@ -1663,6 +1678,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <label class="check-wrap"><input type="checkbox" class="check-input" data-step-check="12" /></label>
               </td>
             </tr>
+            <!-- Step 13: additional details -->
+            <tr data-step="13" class="details-row">
+              <td colspan="7">
+                <label class="details-label" for="step13Details"><span class="step-num">13</span> รายละเอียดเพิ่มเติม</label>
+                <textarea id="step13Details" class="details-textarea" data-key="step13Details" rows="3" placeholder="ระบุรายละเอียดเพิ่มเติม..."></textarea>
+              </td>
+            </tr>
 
           </tbody>
         </table>
@@ -1712,6 +1734,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
 
       </section>
+      <div class="form-footer-actions no-export">
+        <button type="button" class="btn btn-primary" id="btnSaveJpgBottom">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>
+          <span>บันทึก JPG</span>
+        </button>
+      </div>
     </div>
   </main>
 
@@ -2129,13 +2157,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       });
     });
 
-    async function saveJpg(stationOnly = false) {
+    async function saveJpg(stationOnly = false, bottomButton = false) {
       const exportId = activeDocumentId;
       const station = document.getElementById('metaSubstation').value;
-      const button = document.getElementById(stationOnly ? 'btnPrintStation' : 'btnSaveJpg');
+      const button = document.getElementById(stationOnly ? 'btnPrintStation' : bottomButton ? 'btnSaveJpgBottom' : 'btnSaveJpg');
       if (!exportId || exportingJpg || (stationOnly && !station)) return;
       exportingJpg = true;
       document.getElementById('btnSaveJpg').disabled = true;
+      document.getElementById('btnSaveJpgBottom').disabled = true;
       updateStationPrintButton();
       const label = button.querySelector('span');
       button.disabled = true;
@@ -2147,8 +2176,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         sheet = source.cloneNode(true);
         sheet.classList.remove('mobile-view');
         sheet.classList.add('jpg-sheet');
-        const sourceInputs = Array.from(source.querySelectorAll('input, select'));
-        const clonedInputs = Array.from(sheet.querySelectorAll('input, select'));
+        const sourceInputs = Array.from(source.querySelectorAll('input, select, textarea'));
+        const clonedInputs = Array.from(sheet.querySelectorAll('input, select, textarea'));
         clonedInputs.forEach((input,index) => {
           const original = sourceInputs[index];
           if (original.type==='radio') {
@@ -2208,11 +2237,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         if (sheet) sheet.remove();
         exportingJpg = false;
         document.getElementById('btnSaveJpg').disabled = false;
+        document.getElementById('btnSaveJpgBottom').disabled = false;
         updateStationPrintButton();
         label.textContent = stationOnly ? 'พริ้นให้ สฟ' : 'บันทึก JPG';
       }
     }
     document.getElementById('btnSaveJpg').addEventListener('click', () => saveJpg());
+    document.getElementById('btnSaveJpgBottom').addEventListener('click', () => saveJpg(false, true));
     document.getElementById('btnPrintStation').addEventListener('click', () => saveJpg(true));
     document.getElementById('metaSubstation').addEventListener('change', () => {
       renderStationItems();
