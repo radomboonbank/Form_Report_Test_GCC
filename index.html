@@ -1037,7 +1037,7 @@
                 <div class="step-main">ตรวจสอบ RTU สฟ. ลูกข่าย</div>
                 <div class="step-sub">Down หรือไม่ ?</div>
               </td>
-              <td class="check-item-cell"><div id="stationCheckItems" class="station-check-items"></div></td>
+              <td class="check-item-cell"><div data-check-step="1" class="station-check-items"></div></td>
               <td>พบ สฟ. Down <span class="hl-alert">แจ้ง ศูนย์</span></td>
               <td>
                 <div class="badge-group">
@@ -1064,7 +1064,7 @@
                 <div class="step-main">ตรวจสอบ ค่า Analog สฟ. ลูกข่าย</div>
                 <div class="step-sub">ค่า Analog มีการเปลี่ยนแปลง?</div>
               </td>
-              <td class="check-item-cell"></td>
+              <td class="check-item-cell"><div data-check-step="2" class="station-check-items"></div></td>
               <td>พบ สฟ. ที่ Analog ไม่เปลี่ยนแปลง <span class="hl-alert">แจ้ง ศูนย์</span></td>
               <td>
                 <div class="badge-group">
@@ -1635,20 +1635,22 @@
     let stationChecks = {};
     function renderStationItems() {
       const station = document.getElementById('metaSubstation').value.split(' : ')[0];
-      const container = document.getElementById('stationCheckItems');
-      container.replaceChildren();
-      for (const code of stationItems[station] || []) {
-        const label = document.createElement('label');
-        label.className = 'station-check-item';
-        const checkbox = document.createElement('input');
-        checkbox.type = 'checkbox';
-        checkbox.checked = Boolean(stationChecks[station]?.[code]);
-        checkbox.addEventListener('change', () => {
-          (stationChecks[station] ||= {})[code] = checkbox.checked;
-          saveState();
-        });
-        label.append(checkbox, document.createTextNode(code));
-        container.append(label);
+      for (const container of document.querySelectorAll('[data-check-step]')) {
+        const step = container.dataset.checkStep;
+        container.replaceChildren();
+        for (const code of stationItems[station] || []) {
+          const label = document.createElement('label');
+          label.className = 'station-check-item';
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = Boolean(stationChecks[step]?.[station]?.[code]);
+          checkbox.addEventListener('change', () => {
+            ((stationChecks[step] ||= {})[station] ||= {})[code] = checkbox.checked;
+            saveState();
+          });
+          label.append(checkbox, document.createTextNode(code));
+          container.append(label);
+        }
       }
     }
 
@@ -1812,6 +1814,7 @@
 
     function loadState(saved = null) {
       stationChecks = saved?.stationChecks || {};
+      if (!stationChecks[1] && !stationChecks[2]) stationChecks = { 1: stationChecks };
       document.querySelectorAll('[data-key], [data-step-time]').forEach(el => el.value = '');
       const stationSelect = document.getElementById('metaSubstation');
       while (stationSelect.options.length > 7) stationSelect.remove(7);
