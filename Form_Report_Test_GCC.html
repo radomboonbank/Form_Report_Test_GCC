@@ -1386,7 +1386,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <div class="step-sub">ค่า SW = <span class="hl-manual">"M"</span> ?</div>
               </td>
               <td class="check-item-cell"><div data-check-step="5" class="station-check-items"></div></td>
-              <td>เปลี่ยนให้เป็น <span class="hl-auto">"A"</span> หรือ <span class="hl-consult">ปรึกษา ศูนย์</span></td>
+              <td>เปลี่ยนให้เป็น <span class="hl-manual">"M"</span> หรือ <span class="hl-consult">ปรึกษา ศูนย์</span></td>
               <td>
                 <div class="badge-group">
                   <span class="badge badge-avc-sum">AVC Summary</span>
@@ -1438,8 +1438,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <td>
                 <div class="step-main">กดปุ่มแดง ข้างๆ SWITCH GP</div>
               </td>
-              <td class="check-item-cell"></td>
-              <td>เปลี่ยนเป็น <span class="hl-alert">"OFF"</span></td>
+              <td class="check-item-cell">Double Click ที่ <span class="hl-alert">OFF</span> แล้วกด <strong>OPERATE</strong></td>
+              <td>เปลี่ยนเป็น <span class="hl-on">"ON"</span></td>
               <td>
                 <div class="badge-group">
                   <span class="badge badge-avc-menu">AVC Menu</span>
@@ -1464,8 +1464,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <td>
                 <div class="step-main">กดปุ่มแดง ข้างๆ SWITCH AV</div>
               </td>
-              <td class="check-item-cell"></td>
-              <td>เปลี่ยนเป็น <span class="hl-alert">"OFF"</span></td>
+              <td class="check-item-cell">Double Click ที่ <span class="hl-manual">NONE</span> กด <strong>Control</strong> แล้วเปลี่ยนเป็น <span class="hl-on">ON</span></td>
+              <td></td>
               <td>
                 <div class="badge-group">
                   <span class="badge badge-avc-menu">AVC Menu</span>
@@ -1488,7 +1488,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 </div>
               </td>
               <td>
-                <div class="step-main">ตรวจสอบ SW ของ Pointname</div>
+                <div class="step-main">ตรวจสอบ SW ของ Pointname ทุกตัว</div>
                 <div class="step-sub">ค่า SW = <span class="hl-auto">"A"</span> ?</div>
               </td>
               <td class="check-item-cell"></td>
@@ -1517,8 +1517,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <td>
                 <div class="step-main">กดปุ่มแดง ข้างๆ SWITCH AV</div>
               </td>
-              <td class="check-item-cell"></td>
-              <td>เปลี่ยนเป็น <span class="hl-alert">"OFF"</span></td>
+              <td class="check-item-cell">Double Click ที่ <span class="hl-manual">NONE</span> กด <strong>Control</strong> แล้วเปลี่ยนเป็น <span class="hl-alert">OFF</span></td>
+              <td></td>
               <td>
                 <div class="badge-group">
                   <span class="badge badge-avc-menu">AVC Menu</span>
@@ -1543,7 +1543,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <td>
                 <div class="step-main">กดปุ่มแดง ข้างๆ SWITCH GP</div>
               </td>
-              <td class="check-item-cell"></td>
+              <td class="check-item-cell">Double Click ที่ <span class="hl-on">ON</span> แล้วกด <strong>OPERATE</strong></td>
               <td>เปลี่ยนเป็น <span class="hl-alert">"OFF"</span></td>
               <td>
                 <div class="badge-group">
@@ -1567,11 +1567,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 </div>
               </td>
               <td>
-                <div class="step-main">ตรวจสอบ SW ของ Pointname ของหม้อแปลง 230/115 kV ทุกตัว</div>
+                <div class="step-main">ตรวจสอบ SW ของ Pointname ทุกตัว</div>
                 <div class="step-sub">ค่า SW = <span class="hl-manual">"M"</span> ?</div>
               </td>
               <td class="check-item-cell"><div data-check-step="12" class="station-check-items"></div></td>
-              <td>เปลี่ยนให้เป็น <span class="hl-manual">"M"</span> หรือ <span class="hl-consult">ปรึกษา ศูนย์</span></td>
+              <td>ถ้าเป็น <span class="hl-manual">"M"</span> ให้ <span class="hl-consult">ปรึกษา ศูนย์</span></td>
               <td>
                 <div class="badge-group">
                   <span class="badge badge-avc-sum">AVC Summary</span>
@@ -1843,7 +1843,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       for (const container of document.querySelectorAll('[data-check-step]')) {
         const step = container.dataset.checkStep;
         container.replaceChildren();
-        const items = Number(step) >= 3 ? transformerItems : stationItems;
+        const items = step === '3' ? transformerItems : stationItems;
         for (const code of items[station] || []) {
           const label = document.createElement('label');
           label.className = 'station-check-item';
