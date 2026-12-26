@@ -906,6 +906,23 @@
     .jpg-sheet .meta-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
     .jpg-sheet .bottom-grid { grid-template-columns: minmax(0,31%) minmax(0,1fr); }
 
+  
+    @media screen {
+      .toolbar-inner { max-width: none; }
+      .sheet:not(.jpg-sheet) { max-width: none; margin: 18px 24px; }
+      #checklistTable { min-width: 1050px; }
+    }
+    .station-check-items { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 5px 8px; }
+    .station-check-item { display: flex; align-items: center; gap: 5px; font-size: .82rem; white-space: nowrap; }
+    .station-check-item input { accent-color: #137580; width: 17px; height: 17px; margin: 0; }
+    .jpg-sheet .station-check-items { gap: 3px 5px; }
+    .jpg-sheet .station-check-item { font-size: 9px; }
+    .jpg-sheet #checklistTable th:nth-child(1), .jpg-sheet #checklistTable th:nth-child(7) { width: 5% !important; }
+    .jpg-sheet #checklistTable th:nth-child(2) { width: 10% !important; }
+    .jpg-sheet #checklistTable th:nth-child(3) { width: 25% !important; }
+    .jpg-sheet #checklistTable th:nth-child(4) { width: 18% !important; }
+    .jpg-sheet #checklistTable th:nth-child(5) { width: 22% !important; }
+    .jpg-sheet #checklistTable th:nth-child(6) { width: 15% !important; }
   </style>
 </head>
 <body>
@@ -997,9 +1014,10 @@
             <tr>
               <th class="center" style="width: 56px;">ลำดับ</th>
               <th class="center" style="width: 126px;">เวลา</th>
-              <th style="width: 31%;">ทำอะไร</th>
-              <th style="width: 28%;">ผลที่เกิด</th>
-              <th style="width: 20%;">Display เกี่ยวข้อง</th>
+              <th style="width: 24%;">ทำอะไร</th>
+              <th style="width: 19%;">Check item</th>
+              <th style="width: 23%;">ผลที่เกิด</th>
+              <th style="width: 16%;">Display เกี่ยวข้อง</th>
               <th class="center" style="width: 56px;">✓</th>
             </tr>
           </thead>
@@ -1019,6 +1037,7 @@
                 <div class="step-main">ตรวจสอบ RTU สฟ. ลูกข่าย</div>
                 <div class="step-sub">Down หรือไม่ ?</div>
               </td>
+              <td class="check-item-cell"><div id="stationCheckItems" class="station-check-items"></div></td>
               <td>พบ สฟ. Down <span class="hl-alert">แจ้ง ศูนย์</span></td>
               <td>
                 <div class="badge-group">
@@ -1045,6 +1064,7 @@
                 <div class="step-main">ตรวจสอบ ค่า Analog สฟ. ลูกข่าย</div>
                 <div class="step-sub">ค่า Analog มีการเปลี่ยนแปลง?</div>
               </td>
+              <td class="check-item-cell"></td>
               <td>พบ สฟ. ที่ Analog ไม่เปลี่ยนแปลง <span class="hl-alert">แจ้ง ศูนย์</span></td>
               <td>
                 <div class="badge-group">
@@ -1072,6 +1092,7 @@
                 <div class="step-main">ทดสอบ Raise หรือ Low หม้อแปลง 115/22 kV</div>
                 <div class="step-sub">Raise หรือ Low โดยดูแรงดัน</div>
               </td>
+              <td class="check-item-cell"></td>
               <td>หม้อแปลง ตัวใดปรับไม่ได้ <span class="hl-alert">แจ้ง ศูนย์</span></td>
               <td>
                 <div class="badge-group">
@@ -1099,6 +1120,7 @@
                 <div class="step-main">ตรวจสอบ SW ของ Devicename ของหม้อแปลง 115/22 kV ทุกตัว</div>
                 <div class="step-sub">ค่า SW = <span class="hl-auto">"A"</span> ?</div>
               </td>
+              <td class="check-item-cell"></td>
               <td>เปลี่ยนให้เป็น <span class="hl-auto">"A"</span> หรือ <span class="hl-consult">ปรึกษา ศูนย์</span></td>
               <td>
                 <div class="badge-group">
@@ -1125,6 +1147,7 @@
                 <div class="step-main">ตรวจสอบ SW ของ Pointname ของหม้อแปลง 230/115 kV ทุกตัว</div>
                 <div class="step-sub">ค่า SW = <span class="hl-manual">"M"</span> ?</div>
               </td>
+              <td class="check-item-cell"></td>
               <td>เปลี่ยนให้เป็น <span class="hl-auto">"A"</span> หรือ <span class="hl-consult">ปรึกษา ศูนย์</span></td>
               <td>
                 <div class="badge-group">
@@ -1151,6 +1174,7 @@
                 <div class="step-main">ตรวจสอบ AVC Volt&amp;Time</div>
                 <div class="step-sub">ตัวเลขอยู่ระหว่าง <strong>22.2 - 22.8</strong></div>
               </td>
+              <td class="check-item-cell"></td>
               <td>ตัวเลขไหนเกิน <span class="hl-consult">ปรึกษา ศูนย์</span></td>
               <td>
                 <div class="badge-group">
@@ -1176,6 +1200,7 @@
               <td>
                 <div class="step-main">กดปุ่มเขียว ข้างๆ SWITCH GP</div>
               </td>
+              <td class="check-item-cell"></td>
               <td>เปลี่ยนเป็น <span class="hl-on">"ON"</span></td>
               <td>
                 <div class="badge-group">
@@ -1201,6 +1226,7 @@
               <td>
                 <div class="step-main">กดปุ่มเขียว ข้างๆ SWITCH AV</div>
               </td>
+              <td class="check-item-cell"></td>
               <td>เปลี่ยนเป็น <span class="hl-on">"ON"</span></td>
               <td>
                 <div class="badge-group">
@@ -1227,6 +1253,7 @@
                 <div class="step-main">ตรวจสอบ SW ของ Pointname</div>
                 <div class="step-sub">ค่า SW = <span class="hl-auto">"A"</span> ?</div>
               </td>
+              <td class="check-item-cell"></td>
               <td>ถ้าเป็น <span class="hl-manual">"M"</span> ให้ <span class="hl-consult">ปรึกษา ศูนย์</span></td>
               <td>
                 <div class="badge-group">
@@ -1250,6 +1277,7 @@
                 </div>
               </td>
               <td><input type="text" class="cell-input" data-key="step10_action" placeholder="ระบุขั้นตอนเพิ่มเติม (ถ้ามี)..." /></td>
+              <td class="check-item-cell"></td>
               <td><input type="text" class="cell-input" data-key="step10_result" placeholder="ระบุผลที่เกิด..." /></td>
               <td><input type="text" class="cell-input" data-key="step10_display" placeholder="ระบุ Display..." /></td>
               <td class="center">
@@ -1269,6 +1297,7 @@
                 </div>
               </td>
               <td><input type="text" class="cell-input" data-key="step11_action" placeholder="ระบุขั้นตอนเพิ่มเติม (ถ้ามี)..." /></td>
+              <td class="check-item-cell"></td>
               <td><input type="text" class="cell-input" data-key="step11_result" placeholder="ระบุผลที่เกิด..." /></td>
               <td><input type="text" class="cell-input" data-key="step11_display" placeholder="ระบุ Display..." /></td>
               <td class="center">
@@ -1599,13 +1628,38 @@
         .replace(/>/g, '&gt;');
     }
 
+    const stationItems = {
+      AT1: ['AT2', 'DBN', 'SP', 'SI', 'LB1', 'LB2', 'CBD', 'TW'],
+      BI2: ['AY1', 'AY2', 'AY3', 'AY4', 'BI1', 'WN', 'PH2']
+    };
+    let stationChecks = {};
+    function renderStationItems() {
+      const station = document.getElementById('metaSubstation').value.split(' : ')[0];
+      const container = document.getElementById('stationCheckItems');
+      container.replaceChildren();
+      for (const code of stationItems[station] || []) {
+        const label = document.createElement('label');
+        label.className = 'station-check-item';
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = Boolean(stationChecks[station]?.[code]);
+        checkbox.addEventListener('change', () => {
+          (stationChecks[station] ||= {})[code] = checkbox.checked;
+          saveState();
+        });
+        label.append(checkbox, document.createTextNode(code));
+        container.append(label);
+      }
+    }
+
     function collectState() {
       const state = {
         fields: {},
         times: {},
         checks: {},
         taps: [],
-        tapVersion: 2
+        tapVersion: 2,
+        stationChecks
       };
 
       document.querySelectorAll('[data-key]').forEach((el) => {
@@ -1757,6 +1811,7 @@
     }
 
     function loadState(saved = null) {
+      stationChecks = saved?.stationChecks || {};
       document.querySelectorAll('[data-key], [data-step-time]').forEach(el => el.value = '');
       const stationSelect = document.getElementById('metaSubstation');
       while (stationSelect.options.length > 7) stationSelect.remove(7);
@@ -1793,6 +1848,7 @@
       const minimumRows = saved?.tapVersion === 2 && savedRows.length ? savedRows.length : 8;
       for (let i = savedRows.length; i < minimumRows; i++) createTapRow();
 
+      renderStationItems();
       setDefaultDates();
       syncDateButtons();
       updateProgress();
@@ -1928,6 +1984,8 @@
       openDocument(nextId);
     });
     document.getElementById('metaSubstation').addEventListener('change', () => {
+      renderStationItems();
+      saveState();
       refreshRegistrationSelect(readRegistry());
     });
 
