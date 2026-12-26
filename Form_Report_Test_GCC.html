@@ -262,7 +262,7 @@
       color: var(--navy-900);
     }
 
-    .meta-field input {
+    .meta-field input, .meta-field select {
       font-family: 'Noto Sans Thai', sans-serif;
       font-size: 0.9rem;
       color: var(--slate-900);
@@ -274,7 +274,7 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .meta-field input:focus {
+    .meta-field input:focus, .meta-field select:focus {
       border-color: var(--navy-700);
       box-shadow: 0 0 0 3px rgba(30, 71, 126, 0.12);
     }
@@ -763,8 +763,8 @@
       .meta-grid { background: #f7fafb; border: 1px solid #dce7ed; padding: 19px 20px; gap: 16px; margin-bottom: 30px; }
       .meta-field { min-width: 0; gap: 7px; }
       .meta-field label { font-size: .86rem; color: #344e60; }
-      .meta-field input, .test-date-inline input, .cell-input, .time-input { min-width: 0; border: 1px solid #cfdde5; border-radius: 8px; font-family: inherit; }
-      .meta-field input { height: 43px; width: 100%; }
+      .meta-field input, .meta-field select, .test-date-inline input, .cell-input, .time-input { min-width: 0; border: 1px solid #cfdde5; border-radius: 8px; font-family: inherit; }
+      .meta-field input, .meta-field select { height: 43px; width: 100%; }
       .section-bar { margin-bottom: 13px; }
       .section-title { font-size: 1.13rem; gap: 10px; }
       .section-title::before { width: 4px; height: 22px; background: #159385; }
@@ -863,7 +863,7 @@
     .jpg-sheet .meta-grid { grid-template-columns: repeat(4,minmax(0,1fr)); padding: 5px 8px; gap: 6px; margin-bottom: 8px; }
     .jpg-sheet .meta-field { min-width: 0; gap: 2px; }
     .jpg-sheet .meta-field label { font-size: 11px; }
-    .jpg-sheet .meta-field input { width: 100%; min-width: 0; }
+    .jpg-sheet .meta-field input, .meta-field select { width: 100%; min-width: 0; }
     .jpg-sheet .section-bar { margin-bottom: 5px; gap: 5px; }
     .jpg-sheet .section-title { font-size: 12px; }
     .jpg-sheet .section-title::before { height: 14px; }
@@ -952,7 +952,15 @@
       <section class="meta-grid" aria-label="ข้อมูลการทดสอบ">
         <div class="meta-field">
           <label for="metaSubstation">ทดสอบที่ สฟ.</label>
-          <input type="text" id="metaSubstation" data-key="metaSubstation" placeholder="ระบุชื่อสถานีไฟฟ้า..." />
+          <select id="metaSubstation" data-key="metaSubstation">
+            <option value="">เลือกสถานีไฟฟ้า...</option>
+            <option>AT1 : หถก1-ส.</option>
+            <option>BI2 : หถก2-ส.</option>
+            <option>SR2 : หถก3-ส.</option>
+            <option>BPK : หถก4-ส.</option>
+            <option>AP : หถก5-ส.</option>
+            <option>RY2 : หถก6-ส.</option>
+          </select>
         </div>
         <div class="meta-field">
           <label for="metaOperator">ชื่อ Operator</label>
@@ -1750,13 +1758,20 @@
 
     function loadState(saved = null) {
       document.querySelectorAll('[data-key], [data-step-time]').forEach(el => el.value = '');
+      const stationSelect = document.getElementById('metaSubstation');
+      while (stationSelect.options.length > 7) stationSelect.remove(7);
       document.querySelectorAll('[data-step-check]').forEach(el => el.checked = false);
       closeCalendar();
       if (saved) {
         if (saved.fields) {
           Object.entries(saved.fields).forEach(([k, v]) => {
             const el = document.querySelector(`[data-key="${k}"]`);
-            if (el) el.value = v;
+            if (el) {
+              if (el.tagName === 'SELECT' && v && !Array.from(el.options).some(option => option.value === v)) {
+                el.add(new Option(v, v));
+              }
+              el.value = v;
+            }
           });
         }
         if (saved.times) {
@@ -1841,8 +1856,8 @@
         const source = document.querySelector('main.sheet:not(.jpg-sheet)');
         sheet = source.cloneNode(true);
         sheet.classList.add('jpg-sheet');
-        const sourceInputs = Array.from(source.querySelectorAll('input'));
-        const clonedInputs = Array.from(sheet.querySelectorAll('input'));
+        const sourceInputs = Array.from(source.querySelectorAll('input, select'));
+        const clonedInputs = Array.from(sheet.querySelectorAll('input, select'));
         clonedInputs.forEach((input,index) => {
           const original = sourceInputs[index];
           if (original.type==='radio') {
