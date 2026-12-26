@@ -906,11 +906,6 @@
     .jpg-sheet .table-wrap { margin-bottom: 8px; border-radius: 5px; }
     .jpg-sheet table { font-size: 11px; line-height: 1.35; }
     .jpg-sheet #checklistTable { table-layout: fixed; }
-    .jpg-sheet #checklistTable th:nth-child(1), .jpg-sheet #checklistTable th:nth-child(6) { width: 7% !important; }
-    .jpg-sheet #checklistTable th:nth-child(2) { width: 11% !important; }
-    .jpg-sheet #checklistTable th:nth-child(3) { width: 30% !important; }
-    .jpg-sheet #checklistTable th:nth-child(4) { width: 27% !important; }
-    .jpg-sheet #checklistTable th:nth-child(5) { width: 18% !important; }
     .jpg-sheet thead th { padding: 4px 5px; white-space: normal; }
     .jpg-sheet tbody td { padding: 5px 5px; overflow-wrap: anywhere; }
     .jpg-sheet .step-num { width: 18px; height: 18px; font-size: 11px; }
@@ -975,12 +970,6 @@
     .jpg-sheet .station-check-items { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2px 4px; }
     .jpg-sheet .station-check-item { min-height: 0; padding: 2px 3px; gap: 3px; border-radius: 3px; font-size: 9px; }
     .jpg-sheet .station-check-item .jpg-check { flex-shrink: 0; width: 11px; height: 11px; line-height: 10px; }
-    .jpg-sheet #checklistTable th:nth-child(1), .jpg-sheet #checklistTable th:nth-child(7) { width: 5% !important; }
-    .jpg-sheet #checklistTable th:nth-child(2) { width: 10% !important; }
-    .jpg-sheet #checklistTable th:nth-child(3) { width: 25% !important; }
-    .jpg-sheet #checklistTable th:nth-child(4) { width: 18% !important; }
-    .jpg-sheet #checklistTable th:nth-child(5) { width: 22% !important; }
-    .jpg-sheet #checklistTable th:nth-child(6) { width: 15% !important; }
   
     html, body, button, input, select, textarea, option, .jpg-sheet {
       font-family: 'Noto Sans Thai', sans-serif !important;
@@ -1117,19 +1106,15 @@
     .sheet.mobile-view #checklistTable td:nth-child(1) { grid-column: 1; grid-row: 1; display: flex; align-items: center; gap: 6px; }
     .sheet.mobile-view #checklistTable td:nth-child(1)::before { content: 'ลำดับ'; color: #567382; font-size: .75rem; }
     .sheet.mobile-view #checklistTable td:nth-child(2) { grid-column: 2; grid-row: 1; justify-self: end; }
-    .sheet.mobile-view #checklistTable td:nth-child(3), .sheet.mobile-view #checklistTable td:nth-child(4), .sheet.mobile-view #checklistTable td:nth-child(7) { grid-column: 1 / -1; }
-    .sheet.mobile-view #checklistTable td:nth-child(5) { grid-column: 1; }
-    .sheet.mobile-view #checklistTable td:nth-child(6) { grid-column: 2; }
-    .sheet.mobile-view #checklistTable tr:has(td:nth-child(5):empty) td:nth-child(6) { grid-column: 1 / -1; }
-    .sheet.mobile-view #checklistTable td:nth-child(4):not(:empty)::before, .sheet.mobile-view #checklistTable td:nth-child(5):not(:empty)::before, .sheet.mobile-view #checklistTable td:nth-child(6)::before { display: block; font-size: .72rem; font-weight: 700; color: #536e7e; margin-bottom: 3px; }
+    .sheet.mobile-view #checklistTable td:nth-child(3), .sheet.mobile-view #checklistTable td:nth-child(4), .sheet.mobile-view #checklistTable td:nth-child(6) { grid-column: 1 / -1; }
+    .sheet.mobile-view #checklistTable td:nth-child(4):not(:empty)::before, .sheet.mobile-view #checklistTable td:nth-child(5):not(:empty)::before { display: block; font-size: .72rem; font-weight: 700; color: #536e7e; margin-bottom: 3px; }
     .sheet.mobile-view #checklistTable td:nth-child(4):not(:empty)::before { content: 'Check item'; }
     .sheet.mobile-view #checklistTable td:nth-child(5):not(:empty)::before { content: 'ผลที่เกิด'; }
-    .sheet.mobile-view #checklistTable td:nth-child(6)::before { content: 'Display'; }
     .sheet.mobile-view #checklistTable td:nth-child(4):empty, .sheet.mobile-view #checklistTable td:nth-child(5):empty, .sheet.mobile-view #checklistTable td:nth-child(4):has(.station-check-items:empty) { display: none; }
-    .sheet.mobile-view #checklistTable td:nth-child(7) { padding: 0; background: #eef5f6; border: 1px solid #dce8eb; border-radius: 8px; }
-    .sheet.mobile-view #checklistTable td:nth-child(7) .check-wrap { width: 100%; min-height: 46px; display: flex; justify-content: space-between; padding: 7px 10px; }
-    .sheet.mobile-view #checklistTable td:nth-child(7) .check-wrap::before { content: 'ทดสอบเสร็จแล้ว'; font-weight: 700; color: #244b62; }
-    .sheet.mobile-view #checklistTable tr.completed td:nth-child(7) { background: #e1f3e7; border-color: #a4d8b6; }
+    .sheet.mobile-view #checklistTable td:nth-child(6) { padding: 0; background: #eef5f6; border: 1px solid #dce8eb; border-radius: 8px; }
+    .sheet.mobile-view #checklistTable td:nth-child(6) .check-wrap { width: 100%; min-height: 46px; display: flex; justify-content: space-between; padding: 7px 10px; }
+    .sheet.mobile-view #checklistTable td:nth-child(6) .check-wrap::before { content: 'ทดสอบเสร็จแล้ว'; font-weight: 700; color: #244b62; }
+    .sheet.mobile-view #checklistTable tr.completed td:nth-child(6) { background: #e1f3e7; border-color: #a4d8b6; }
     .sheet.mobile-view .station-check-items { grid-template-columns: repeat(auto-fill,minmax(97px,1fr)); gap: 6px; }
     .sheet.mobile-view .station-check-item { min-height: 44px; padding: 6px; font-size: .81rem; touch-action: manipulation; }
     .sheet.mobile-view .station-check-item input { width: 21px; height: 21px; flex-basis: 21px; }
@@ -1169,6 +1154,85 @@
     .sheet:not(.mobile-view):not(.jpg-sheet) .bottom-grid { grid-template-columns: minmax(0,520px) minmax(0,1fr) !important; align-items: start; }
     .sheet:not(.mobile-view):not(.jpg-sheet) .form-footer-actions { margin-top: 0; align-self: start; }
     @media screen and (max-width: 700px) { .sheet:not(.mobile-view):not(.jpg-sheet) .bottom-grid { grid-template-columns: minmax(0,1fr) !important; } }
+    /* Readable checklist typography for interactive screens. */
+    @media screen {
+      .sheet:not(.jpg-sheet) #checklistTable { font-size: 19px; }
+      .sheet:not(.jpg-sheet) #checklistTable th { font-size: 18px; }
+      .sheet:not(.jpg-sheet) #checklistTable .step-sub,
+      .sheet:not(.jpg-sheet) #checklistTable .step-num,
+      .sheet:not(.jpg-sheet) #checklistTable .time-input,
+      .sheet:not(.jpg-sheet) #checklistTable .badge,
+      .sheet:not(.jpg-sheet) #checklistTable [class^="hl-"] { font-size: 17px; }
+      .sheet:not(.jpg-sheet) #checklistTable .station-check-item { font-size: 17px; white-space: normal; overflow-wrap: anywhere; }
+      .sheet:not(.jpg-sheet) #checklistTable .station-check-items { grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); }
+      .sheet:not(.jpg-sheet) #checklistTable .details-textarea { font-size: 19px; }
+      .sheet:not(.jpg-sheet) .section-title { font-size: 22px; }
+      .sheet.mobile-view:not(.jpg-sheet) #checklistTable td { font-size: 18px; }
+      .sheet.mobile-view:not(.jpg-sheet) #checklistTable td::before { font-size: 14px; }
+      .sheet.mobile-view:not(.jpg-sheet) #checklistTable .station-check-items { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+      .sheet.mobile-view:not(.jpg-sheet) #checklistTable .details-textarea { font-size: 18px; }
+      .sheet.mobile-view:not(.jpg-sheet) .section-title { font-size: 18px; }
+    }
+    .test-duration-banner {
+      width: 100%;
+      margin: 0;
+      padding: 13px 18px;
+      background: #fff3d6;
+      border-bottom: 1px solid #e9cf91;
+      color: #80520c;
+      font-size: clamp(18px, 1.45vw, 24px);
+      font-weight: 700;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .sheet.mobile-view .test-duration-banner { font-size: 18px; padding: 10px 8px; }
+    .jpg-sheet .test-duration-banner { font-size: 12px; padding: 5px 8px; }
+    .step-detail {
+      display: block;
+      width: 100%;
+      min-height: 40px;
+      margin-top: 8px;
+      padding: 7px 9px;
+      border: 1px solid #cfdde5;
+      border-radius: 8px;
+      background: #fff;
+      color: #0f172a;
+      font: inherit;
+      resize: vertical;
+    }
+    .step-detail:focus { outline: 2px solid #137580; outline-offset: 1px; }
+    .sheet.mobile-view #checklistTable tr[data-step] td:nth-child(5) { grid-column: 1 / -1; }
+    .sheet.mobile-view #checklistTable tr[data-step] td:nth-child(6) { grid-column: 1 / -1; }
+    .sheet.mobile-view .step-detail { min-height: 44px; }
+    .jpg-sheet #checklistTable tr[data-step] td:nth-child(5) .jpg-value { min-height: 15px; margin-top: 3px; padding: 2px 4px; border: 1px solid #dce5ea; border-radius: 3px; }
+    #checklistTable .test-duration-row td.test-duration-banner { background: #fff3d6; color: #80520c; text-align: center; padding: 13px 18px; }
+    .sheet.mobile-view #checklistTable tr.test-duration-row { display: block; padding: 0; border: 0; }
+    .sheet.mobile-view #checklistTable tr.test-duration-row td.test-duration-banner { display: block; width: 100%; text-align: center; padding: 10px 8px; font-size: 18px; border-radius: 9px; }
+    .sheet.mobile-view #checklistTable tr.test-duration-row td::before { content: none; }
+    .jpg-sheet #checklistTable .test-duration-row td.test-duration-banner { font-size: 12px; padding: 5px 8px; }
+    #checklistTable .test-end-row td.test-duration-banner { background: #e1f5e8; color: #176344; border-bottom-color: #9bcfae; }
+    @media screen {
+      .sheet:not(.jpg-sheet) .meta-grid .meta-field label { font-size: 18px; }
+      .sheet:not(.jpg-sheet) .meta-grid .meta-field input,
+      .sheet:not(.jpg-sheet) .meta-grid .meta-field select,
+      .sheet:not(.jpg-sheet) .meta-grid .date-trigger,
+      .sheet:not(.jpg-sheet) .meta-grid .station-print-actions .btn { font-size: 18px; min-height: 48px; }
+      .sheet.mobile-view:not(.jpg-sheet) .meta-grid .meta-field label { font-size: 16px; }
+      .sheet.mobile-view:not(.jpg-sheet) .meta-grid .meta-field input,
+      .sheet.mobile-view:not(.jpg-sheet) .meta-grid .meta-field select,
+      .sheet.mobile-view:not(.jpg-sheet) .meta-grid .date-trigger,
+      .sheet.mobile-view:not(.jpg-sheet) .meta-grid .station-print-actions .btn { font-size: 17px; }
+    }
+    .jpg-sheet #checklistTable th:nth-child(1), .jpg-sheet #checklistTable th:nth-child(6) { width: 5% !important; }
+    .jpg-sheet #checklistTable th:nth-child(2) { width: 9% !important; }
+    .jpg-sheet #checklistTable th:nth-child(3) { width: 30% !important; }
+    .jpg-sheet #checklistTable th:nth-child(4) { width: 25% !important; }
+    .jpg-sheet #checklistTable th:nth-child(5) { width: 26% !important; }
+    @media screen {
+      .sheet:not(.mobile-view):not(.jpg-sheet) #checklistTable { table-layout: fixed; }
+      .sheet:not(.mobile-view):not(.jpg-sheet) #checklistTable tr[data-step] td:nth-child(2) { padding-left: 8px; padding-right: 8px; }
+      .sheet:not(.mobile-view):not(.jpg-sheet) #checklistTable td { overflow-wrap: anywhere; }
+    }
   </style>
 <!-- Noto Sans Thai font license
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai)
@@ -1301,6 +1365,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     </header>
 
+
     <div class="sheet-body">
       <!-- Metadata Fields -->
       <section class="meta-grid" aria-label="ข้อมูลการทดสอบ">
@@ -1356,11 +1421,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <thead>
             <tr>
               <th class="center" style="width: 56px;">ลำดับ</th>
-              <th class="center" style="width: 126px;">เวลา</th>
-              <th style="width: 24%;">ทำอะไร</th>
-              <th style="width: 19%;">Check item</th>
-              <th style="width: 23%;">ผลที่เกิด</th>
-              <th style="width: 16%;">Display เกี่ยวข้อง</th>
+              <th class="center" style="width: 140px;">เวลา</th>
+              <th style="width: 27%;">ทำอะไร</th>
+              <th>Check item</th>
+              <th style="width: 26%;">ผลที่เกิด</th>
+
               <th class="center" style="width: 56px;">✓</th>
             </tr>
           </thead>
@@ -1381,12 +1446,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <div class="step-sub">Down หรือไม่ ?</div>
               </td>
               <td class="check-item-cell"><div data-check-step="1" class="station-check-items"></div></td>
-              <td>พบ สฟ. Down <span class="hl-alert">แจ้ง ศูนย์</span></td>
-              <td>
-                <div class="badge-group">
-                  <span class="badge badge-rtu">RTU</span>
-                </div>
-              </td>
+              <td>พบ สฟ. Down <span class="hl-alert">แจ้ง ศูนย์</span><textarea class="step-detail" data-key="stepDetail1" aria-label="รายละเอียดลำดับ 1" placeholder="กรอกปัญหา" rows="1"></textarea></td>
+              
               <td class="center">
                 <label class="check-wrap"><input type="checkbox" class="check-input" data-step-check="1" /></label>
               </td>
@@ -1408,13 +1469,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <div class="step-sub">ค่า Analog มีการเปลี่ยนแปลง?</div>
               </td>
               <td class="check-item-cell"><div data-check-step="2" class="station-check-items"></div></td>
-              <td>พบ สฟ. ที่ Analog ไม่เปลี่ยนแปลง <span class="hl-alert">แจ้ง ศูนย์</span></td>
-              <td>
-                <div class="badge-group">
-                  <span class="badge badge-tx">TX control Summary</span>
-                  <span class="badge badge-sub">สฟ.ลูกข่าย</span>
-                </div>
-              </td>
+              <td>พบ สฟ. ที่ Analog ไม่เปลี่ยนแปลง <span class="hl-alert">แจ้ง ศูนย์</span><textarea class="step-detail" data-key="stepDetail2" aria-label="รายละเอียดลำดับ 2" placeholder="กรอกปัญหา" rows="1"></textarea></td>
+              
               <td class="center">
                 <label class="check-wrap"><input type="checkbox" class="check-input" data-step-check="2" /></label>
               </td>
@@ -1436,13 +1492,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <div class="step-sub">Raise หรือ Low โดยดูแรงดัน</div>
               </td>
               <td class="check-item-cell"><div data-check-step="3" class="station-check-items"></div></td>
-              <td>หม้อแปลง ตัวใดปรับไม่ได้ <span class="hl-alert">แจ้ง ศูนย์</span></td>
-              <td>
-                <div class="badge-group">
-                  <span class="badge badge-tx">TX control Summary</span>
-                  <span class="badge badge-sub">สฟ.ลูกข่าย</span>
-                </div>
-              </td>
+              <td>หม้อแปลง ตัวใดปรับไม่ได้ <span class="hl-alert">แจ้ง ศูนย์</span><textarea class="step-detail" data-key="stepDetail3" aria-label="รายละเอียดลำดับ 3" placeholder="กรอกปัญหา" rows="1"></textarea></td>
+              
               <td class="center">
                 <label class="check-wrap"><input type="checkbox" class="check-input" data-step-check="3" /></label>
               </td>
@@ -1464,12 +1515,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <div class="step-sub">ค่า SW = <span class="hl-auto">"A"</span> ?</div>
               </td>
               <td class="check-item-cell"><div data-check-step="4" class="station-check-items"></div></td>
-              <td>เปลี่ยนให้เป็น <span class="hl-auto">"A"</span> หรือ <span class="hl-consult">ปรึกษา ศูนย์</span></td>
-              <td>
-                <div class="badge-group">
-                  <span class="badge badge-avc-sum">AVC Summary</span>
-                </div>
-              </td>
+              <td>เปลี่ยนให้เป็น <span class="hl-auto">"A"</span> หรือ <span class="hl-consult">ปรึกษา ศูนย์</span><textarea class="step-detail" data-key="stepDetail4" aria-label="รายละเอียดลำดับ 4" placeholder="กรอกปัญหา" rows="1"></textarea></td>
+              
               <td class="center">
                 <label class="check-wrap"><input type="checkbox" class="check-input" data-step-check="4" /></label>
               </td>
@@ -1491,12 +1538,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <div class="step-sub">ค่า SW = <span class="hl-manual">"M"</span> ?</div>
               </td>
               <td class="check-item-cell"><div data-check-step="5" class="station-check-items"></div></td>
-              <td>เปลี่ยนให้เป็น <span class="hl-manual">"M"</span> หรือ <span class="hl-consult">ปรึกษา ศูนย์</span></td>
-              <td>
-                <div class="badge-group">
-                  <span class="badge badge-avc-sum">AVC Summary</span>
-                </div>
-              </td>
+              <td>เปลี่ยนให้เป็น <span class="hl-manual">"M"</span> หรือ <span class="hl-consult">ปรึกษา ศูนย์</span><textarea class="step-detail" data-key="stepDetail5" aria-label="รายละเอียดลำดับ 5" placeholder="กรอกปัญหา" rows="1"></textarea></td>
+              
               <td class="center">
                 <label class="check-wrap"><input type="checkbox" class="check-input" data-step-check="5" /></label>
               </td>
@@ -1518,12 +1561,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <div class="step-sub">ตัวเลขอยู่ระหว่าง <strong>22.2 - 22.8</strong></div>
               </td>
               <td class="check-item-cell"><div data-check-step="6" class="station-check-items"></div></td>
-              <td>ตัวเลขไหนเกิน <span class="hl-consult">ปรึกษา ศูนย์</span></td>
-              <td>
-                <div class="badge-group">
-                  <span class="badge badge-avc-vt">AVC Volttime</span>
-                </div>
-              </td>
+              <td>ตัวเลขไหนเกิน <span class="hl-consult">ปรึกษา ศูนย์</span><textarea class="step-detail" data-key="stepDetail6" aria-label="รายละเอียดลำดับ 6" placeholder="กรอกปัญหา" rows="1"></textarea></td>
+              
               <td class="center">
                 <label class="check-wrap"><input type="checkbox" class="check-input" data-step-check="6" /></label>
               </td>
@@ -1544,12 +1583,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <div class="step-main">กดปุ่มแดง ข้างๆ SWITCH GP</div>
               </td>
               <td class="check-item-cell">Double Click ที่ <span class="hl-alert">OFF</span> แล้วกด <strong>OPERATE</strong></td>
-              <td>เปลี่ยนเป็น <span class="hl-on">"ON"</span></td>
-              <td>
-                <div class="badge-group">
-                  <span class="badge badge-avc-menu">AVC Menu</span>
-                </div>
-              </td>
+              <td>เปลี่ยนเป็น <span class="hl-on">"ON"</span><textarea class="step-detail" data-key="stepDetail7" aria-label="รายละเอียดลำดับ 7" placeholder="กรอกปัญหา" rows="1"></textarea></td>
+              
               <td class="center">
                 <label class="check-wrap"><input type="checkbox" class="check-input" data-step-check="7" /></label>
               </td>
@@ -1569,13 +1604,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <td>
                 <div class="step-main">กดปุ่มแดง ข้างๆ SWITCH AV</div>
               </td>
-              <td class="check-item-cell">Double Click ที่ <span class="hl-manual">NONE</span> กด <strong>Control</strong> แล้วเปลี่ยนเป็น <span class="hl-on">ON</span></td>
-              <td></td>
-              <td>
-                <div class="badge-group">
-                  <span class="badge badge-avc-menu">AVC Menu</span>
-                </div>
-              </td>
+              <td class="check-item-cell">Click ขวา ที่ <span class="hl-manual">NONE</span> กด <strong>Control</strong> แล้วเปลี่ยนเป็น <span class="hl-on">ON</span></td>
+              <td><textarea class="step-detail" data-key="stepDetail8" aria-label="รายละเอียดลำดับ 8" placeholder="กรอกปัญหา" rows="1"></textarea></td>
+              
               <td class="center">
                 <label class="check-wrap"><input type="checkbox" class="check-input" data-step-check="8" /></label>
               </td>
@@ -1597,15 +1628,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <div class="step-sub">ค่า SW = <span class="hl-auto">"A"</span> ?</div>
               </td>
               <td class="check-item-cell"></td>
-              <td>ถ้าเป็น <span class="hl-manual">"M"</span> ให้ <span class="hl-consult">ปรึกษา ศูนย์</span></td>
-              <td>
-                <div class="badge-group">
-                  <span class="badge badge-avc-sum">AVC Summary</span>
-                </div>
-              </td>
+              <td>ถ้าเป็น <span class="hl-manual">"M"</span> ให้ <span class="hl-consult">ปรึกษา ศูนย์</span><textarea class="step-detail" data-key="stepDetail9" aria-label="รายละเอียดลำดับ 9" placeholder="กรอกปัญหา" rows="1"></textarea></td>
+              
               <td class="center">
                 <label class="check-wrap"><input type="checkbox" class="check-input" data-step-check="9" /></label>
               </td>
+            </tr>
+
+            <tr class="test-duration-row">
+              <td colspan="6" class="test-duration-banner">ใช้ สฟ. GCC ทดสอบ นาน 1 ชั่วโมง</td>
             </tr>
 
             <!-- Step 10 -->
@@ -1622,13 +1653,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <td>
                 <div class="step-main">กดปุ่มแดง ข้างๆ SWITCH AV</div>
               </td>
-              <td class="check-item-cell">Double Click ที่ <span class="hl-manual">NONE</span> กด <strong>Control</strong> แล้วเปลี่ยนเป็น <span class="hl-alert">OFF</span></td>
-              <td></td>
-              <td>
-                <div class="badge-group">
-                  <span class="badge badge-avc-menu">AVC Menu</span>
-                </div>
-              </td>
+              <td class="check-item-cell">Click ขวา ที่ <span class="hl-manual">NONE</span> กด <strong>Control</strong> แล้วเปลี่ยนเป็น <span class="hl-alert">OFF</span></td>
+              <td><textarea class="step-detail" data-key="stepDetail10" aria-label="รายละเอียดลำดับ 10" placeholder="กรอกปัญหา" rows="1"></textarea></td>
+              
               <td class="center">
                 <label class="check-wrap"><input type="checkbox" class="check-input" data-step-check="10" /></label>
               </td>
@@ -1649,12 +1676,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <div class="step-main">กดปุ่มแดง ข้างๆ SWITCH GP</div>
               </td>
               <td class="check-item-cell">Double Click ที่ <span class="hl-on">ON</span> แล้วกด <strong>OPERATE</strong></td>
-              <td>เปลี่ยนเป็น <span class="hl-alert">"OFF"</span></td>
-              <td>
-                <div class="badge-group">
-                  <span class="badge badge-avc-menu">AVC Menu</span>
-                </div>
-              </td>
+              <td>เปลี่ยนเป็น <span class="hl-alert">"OFF"</span><textarea class="step-detail" data-key="stepDetail11" aria-label="รายละเอียดลำดับ 11" placeholder="กรอกปัญหา" rows="1"></textarea></td>
+              
               <td class="center">
                 <label class="check-wrap"><input type="checkbox" class="check-input" data-step-check="11" /></label>
               </td>
@@ -1676,19 +1699,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <div class="step-sub">ค่า SW = <span class="hl-manual">"M"</span> ?</div>
               </td>
               <td class="check-item-cell"><div data-check-step="12" class="station-check-items"></div></td>
-              <td>ถ้าเป็น <span class="hl-manual">"M"</span> ให้ <span class="hl-consult">ปรึกษา ศูนย์</span></td>
-              <td>
-                <div class="badge-group">
-                  <span class="badge badge-avc-sum">AVC Summary</span>
-                </div>
-              </td>
+              <td>ถ้าเป็น <span class="hl-manual">"M"</span> ให้ <span class="hl-consult">ปรึกษา ศูนย์</span><textarea class="step-detail" data-key="stepDetail12" aria-label="รายละเอียดลำดับ 12" placeholder="กรอกปัญหา" rows="1"></textarea></td>
+              
               <td class="center">
                 <label class="check-wrap"><input type="checkbox" class="check-input" data-step-check="12" /></label>
               </td>
             </tr>
             <!-- Step 13: additional details -->
+            <tr class="test-duration-row test-end-row">
+              <td colspan="6" class="test-duration-banner">จบขั้นตอนการทดสอบ สฟ.GCC</td>
+            </tr>
             <tr data-step="13" class="details-row">
-              <td colspan="7">
+              <td colspan="6">
                 <label class="details-label" for="step13Details"><span class="step-num">13</span> รายละเอียดเพิ่มเติม</label>
                 <div class="details-entry">
                   <textarea id="step13Details" class="details-textarea" data-key="step13Details" rows="3" placeholder="ระบุรายละเอียดเพิ่มเติม..."></textarea>
@@ -1700,56 +1722,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </table>
       </div>
 
-      <!-- Display page numbers -->
-      <section class="bottom-grid">
-        <!-- Display Page Numbers -->
-        <div class="sub-card">
-          <div class="sub-card-header">
-            <span class="sub-card-title">เลขหน้า Display</span>
-          </div>
-          <table class="sub-table">
-            <thead>
-              <tr>
-                <th>Display</th>
-                <th style="width: 110px;" class="center">เลขหน้า</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><span class="badge badge-rtu">RTU</span></td>
-                <td><input type="text" class="cell-input" style="text-align:center;" data-key="disp_rtu" placeholder="-" /></td>
-              </tr>
-              <tr>
-                <td><span class="badge badge-avc-menu">AVC Menu</span></td>
-                <td><input type="text" class="cell-input" style="text-align:center;" data-key="disp_avc_menu" placeholder="-" /></td>
-              </tr>
-              <tr>
-                <td><span class="badge badge-avc-sum">AVC Summary</span></td>
-                <td><input type="text" class="cell-input" style="text-align:center;" data-key="disp_avc_sum" placeholder="-" /></td>
-              </tr>
-              <tr>
-                <td><span class="badge badge-avc-vt">AVC Volttime</span></td>
-                <td><input type="text" class="cell-input" style="text-align:center;" data-key="disp_avc_vt" placeholder="-" /></td>
-              </tr>
-              <tr>
-                <td><span class="badge badge-tx">TX control</span></td>
-                <td><input type="text" class="cell-input" style="text-align:center;" data-key="disp_tx_ctrl" placeholder="-" /></td>
-              </tr>
-              <tr>
-                <td><span class="badge badge-sub">Load Flow</span></td>
-                <td><input type="text" class="cell-input" style="text-align:center;" data-key="disp_load_flow" placeholder="-" /></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
       <div class="form-footer-actions no-export">
         <button type="button" class="btn btn-primary" id="btnSaveJpgBottom">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>
           <span>บันทึก JPG</span>
         </button>
       </div>
-      </section>
 
     </div>
   </main>
@@ -2218,7 +2196,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           }
         });
         sheet.querySelectorAll('.no-export, .btn-clock').forEach(el=>el.remove());
-        if (stationOnly) sheet.querySelector('.bottom-grid')?.remove();
+
         document.body.appendChild(sheet);
         await document.fonts.ready;
         const render = await html2canvas(sheet, { scale: stationOnly ? 5.2 : 3.4, backgroundColor: '#ffffff', logging: false, windowWidth: 1280, windowHeight: 1200 });
