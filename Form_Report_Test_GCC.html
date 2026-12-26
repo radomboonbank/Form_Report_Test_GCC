@@ -1158,6 +1158,12 @@
     .jpg-sheet .details-row td { padding: 5px; }
     .jpg-sheet .details-label { gap: 4px; margin-bottom: 4px; font-size: 10px; }
     .jpg-sheet .details-row .jpg-value { white-space: pre-wrap; min-height: 24px; border: 1px solid #dce5ea; border-radius: 4px; padding: 5px; }
+  
+    .details-entry { display: grid; grid-template-columns: minmax(0,1fr) max-content; align-items: stretch; gap: 10px; }
+    .details-entry #btnResultJpg { display: flex; align-items: center; justify-content: center; min-width: 130px; padding: 12px; background: #137580; font-size: .88rem; }
+    .sheet.mobile-view .details-entry { grid-template-columns: minmax(0,1fr); gap: 8px; }
+    .sheet.mobile-view .details-entry #btnResultJpg { min-height: 46px; width: 100%; }
+    .jpg-sheet .details-entry { display: block; }
   </style>
 <!-- Noto Sans Thai font license
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai)
@@ -1682,7 +1688,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <tr data-step="13" class="details-row">
               <td colspan="7">
                 <label class="details-label" for="step13Details"><span class="step-num">13</span> รายละเอียดเพิ่มเติม</label>
-                <textarea id="step13Details" class="details-textarea" data-key="step13Details" rows="3" placeholder="ระบุรายละเอียดเพิ่มเติม..."></textarea>
+                <div class="details-entry">
+                  <textarea id="step13Details" class="details-textarea" data-key="step13Details" rows="3" placeholder="ระบุรายละเอียดเพิ่มเติม..."></textarea>
+                  <button type="button" class="btn btn-primary no-export" id="btnResultJpg">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>
+                    <span>jpg ผลการทดสอบ</span>
+                  </button>
+                </div>
               </td>
             </tr>
 
@@ -2157,16 +2169,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       });
     });
 
-    async function saveJpg(stationOnly = false, bottomButton = false) {
+    async function saveJpg(stationOnly = false, buttonId = 'btnSaveJpg') {
       const exportId = activeDocumentId;
       const station = document.getElementById('metaSubstation').value;
-      const button = document.getElementById(stationOnly ? 'btnPrintStation' : bottomButton ? 'btnSaveJpgBottom' : 'btnSaveJpg');
+      const button = document.getElementById(buttonId);
       if (!exportId || exportingJpg || (stationOnly && !station)) return;
       exportingJpg = true;
       document.getElementById('btnSaveJpg').disabled = true;
       document.getElementById('btnSaveJpgBottom').disabled = true;
+      document.getElementById('btnResultJpg').disabled = true;
       updateStationPrintButton();
       const label = button.querySelector('span');
+      const originalLabel = label.textContent;
       button.disabled = true;
       label.textContent = 'กำลังสร้าง JPG…';
       let sheet = null;
@@ -2225,7 +2239,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const link = document.createElement('a');
         link.href = url;
         const stationCode = station.split(' : ')[0].replace(/[^A-Za-z0-9_-]/g, '');
-        link.download = stationOnly ? `${exportId}-${stationCode}-Station.jpg` : `${exportId}.jpg`;
+        link.download = stationOnly ? `${exportId}-${stationCode}-Station.jpg` : buttonId === 'btnResultJpg' ? `${exportId}-Result.jpg` : `${exportId}.jpg`;
         document.body.appendChild(link);
         link.click();
         link.remove();
@@ -2238,13 +2252,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         exportingJpg = false;
         document.getElementById('btnSaveJpg').disabled = false;
         document.getElementById('btnSaveJpgBottom').disabled = false;
+        document.getElementById('btnResultJpg').disabled = false;
         updateStationPrintButton();
-        label.textContent = stationOnly ? 'พริ้นให้ สฟ' : 'บันทึก JPG';
+        label.textContent = originalLabel;
       }
     }
     document.getElementById('btnSaveJpg').addEventListener('click', () => saveJpg());
-    document.getElementById('btnSaveJpgBottom').addEventListener('click', () => saveJpg(false, true));
-    document.getElementById('btnPrintStation').addEventListener('click', () => saveJpg(true));
+    document.getElementById('btnSaveJpgBottom').addEventListener('click', () => saveJpg(false, 'btnSaveJpgBottom'));
+    document.getElementById('btnResultJpg').addEventListener('click', () => saveJpg(false, 'btnResultJpg'));
+    document.getElementById('btnPrintStation').addEventListener('click', () => saveJpg(true, 'btnPrintStation'));
     document.getElementById('metaSubstation').addEventListener('change', () => {
       renderStationItems();
       saveState();
