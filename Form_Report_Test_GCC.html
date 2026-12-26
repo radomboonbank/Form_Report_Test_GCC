@@ -1159,11 +1159,16 @@
     .jpg-sheet .details-label { gap: 4px; margin-bottom: 4px; font-size: 10px; }
     .jpg-sheet .details-row .jpg-value { white-space: pre-wrap; min-height: 24px; border: 1px solid #dce5ea; border-radius: 4px; padding: 5px; }
   
-    .details-entry { display: grid; grid-template-columns: minmax(0,1fr) max-content; align-items: stretch; gap: 10px; }
+    .details-entry { display: grid; grid-template-columns: minmax(0,1fr); align-items: stretch; gap: 10px; }
     .details-entry #btnResultJpg { display: flex; align-items: center; justify-content: center; min-width: 130px; padding: 12px; background: #137580; font-size: .88rem; }
     .sheet.mobile-view .details-entry { grid-template-columns: minmax(0,1fr); gap: 8px; }
     .sheet.mobile-view .details-entry #btnResultJpg { min-height: 46px; width: 100%; }
     .jpg-sheet .details-entry { display: block; }
+      #saveStatus[hidden] { display: none !important; }
+  
+    .sheet:not(.mobile-view):not(.jpg-sheet) .bottom-grid { grid-template-columns: minmax(0,520px) minmax(0,1fr) !important; align-items: start; }
+    .sheet:not(.mobile-view):not(.jpg-sheet) .form-footer-actions { margin-top: 0; align-self: start; }
+    @media screen and (max-width: 700px) { .sheet:not(.mobile-view):not(.jpg-sheet) .bottom-grid { grid-template-columns: minmax(0,1fr) !important; } }
   </style>
 <!-- Noto Sans Thai font license
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai)
@@ -1268,7 +1273,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <header class="doc-header">
       <div class="doc-title-group">
         <h1>แบบฟอร์มบันทึกขั้นตอนการทดสอบระบบ AVC / RTU</h1>
-        <p>รายการตรวจสอบการทำงานของ RTU, ค่า Analog, การปรับ Tap หม้อแปลง และระบบควบคุมแรงดันอัตโนมัติ (AVC)</p>
       </div>
       <div class="doc-code-badge"><span class="doc-badge-label">เลขทะเบียนเอกสาร</span><strong id="registrationNumber">—</strong></div>
   <!-- Form controls -->
@@ -1280,9 +1284,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <div class="progress-fill" id="progressFill"></div>
         </div>
         <span class="progress-pct" id="progressPct">0%</span>
-        <span class="save-status" id="saveStatus">
-          <span class="save-dot"></span> บันทึกอัตโนมัติ
-        </span>
+        <span class="save-status" id="saveStatus" role="status" hidden></span>
       </div>
       <div class="toolbar-actions">
         <div class="view-switch" role="group" aria-label="สลับมุมมองแบบฟอร์ม">
@@ -1690,10 +1692,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 <label class="details-label" for="step13Details"><span class="step-num">13</span> รายละเอียดเพิ่มเติม</label>
                 <div class="details-entry">
                   <textarea id="step13Details" class="details-textarea" data-key="step13Details" rows="3" placeholder="ระบุรายละเอียดเพิ่มเติม..."></textarea>
-                  <button type="button" class="btn btn-primary no-export" id="btnResultJpg">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>
-                    <span>jpg ผลการทดสอบ</span>
-                  </button>
                 </div>
               </td>
             </tr>
@@ -1745,13 +1743,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </table>
         </div>
 
-      </section>
       <div class="form-footer-actions no-export">
         <button type="button" class="btn btn-primary" id="btnSaveJpgBottom">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>
           <span>บันทึก JPG</span>
         </button>
       </div>
+      </section>
+
     </div>
   </main>
 
@@ -1940,7 +1939,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     const stationItems = {
       AT1: ['AT2', 'DBN', 'SP', 'SI', 'LB1', 'LB2', 'CBD', 'TW'],
-      BI2: ['AY1', 'AY2', 'AY3', 'AY4', 'BI1', 'WN', 'PH2'],
+      BI2: ['AY1', 'AY2', 'AY3', 'AY4-230', 'AY4-500', 'BI1', 'WN', 'PH2'],
       SR2: ['TL1', 'TL3', 'PTB', 'KKI', 'SR1', 'SR4', 'SR5', 'SR6', 'NY'],
       BPK: ['CC', 'CC2', 'KLM', 'PA1', 'PA2', 'SMP', 'WNK', 'PTG', 'PTG2', 'KBB'],
       AP: ['CB', 'SC', 'BBG', 'CB2', 'BWN', 'BL', 'BL2', 'CTN', 'SH1', 'SH2'],
@@ -1948,7 +1947,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     };
     const transformerItems = {
       AT1: ['AT2-5A', 'DBN-1A', 'SP-1A', 'SI-1A', 'LB1-1A', 'LB2-1A', 'CBD-1A', 'TW-1A'],
-      BI2: ['AY1-1A', 'AY2-1A', 'AY3-1A', 'AY4-1A', 'BI1-1A', 'WN-----', 'PH2-----'],
+      BI2: ['AY1-1A', 'AY2-1A', 'AY3-1A', 'AY4-----', 'BI1-1A', 'WN-----', 'PH2-----'],
       SR2: ['TL1-1A', 'TL3-1A', 'PTB-1A', 'KKI-----', 'SR1-1A', 'SR4-1A', 'SR5-1A', 'SR6-1A', 'NY-1A'],
       BPK: ['CC-1A', 'CC2-1A', 'KLM-1A', 'PA1-1A', 'PA2-1A', 'SMP-----', 'WNK-1A', 'PTG-1A', 'PTG2----', 'KBB-1A'],
       AP: ['CB-1A', 'SC-1A', 'BBG-2A', 'CB2-1A', 'BWN-1A', 'BL-1A', 'BL2----', 'CTN-1A', 'SH1----', 'SH2----'],
@@ -2024,9 +2023,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         doc.state = { ...doc.state, ...collectState() };
         doc.updatedAt = new Date().toISOString();
         writeRegistry(registry);
-        document.getElementById('saveStatus').innerHTML = '<span class="save-dot"></span> บันทึกอัตโนมัติ';
+        document.getElementById('saveStatus').hidden = true;
       } catch (error) {
         document.getElementById('saveStatus').textContent = 'บันทึกไม่สำเร็จ';
+        document.getElementById('saveStatus').hidden = false;
         console.error(error);
       }
     }
@@ -2075,6 +2075,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         openDocument(id);
       } catch (error) {
         document.getElementById('saveStatus').textContent = 'สร้างทะเบียนไม่สำเร็จ';
+        document.getElementById('saveStatus').hidden = false;
         console.error(error);
       } finally {
         creatingDocument = false;
@@ -2098,24 +2099,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     function initializeForm() {
       const registry = readRegistry();
       migrateRegistrationNumbers(registry);
-      const legacyState = readLegacyState();
-      if (legacyState && !registry.legacyMigrated) {
-        createDocument(legacyState, true);
-        return;
-      }
-      const latest = Object.values(registry.documents).sort((a,b) => b.updatedAt.localeCompare(a.updatedAt))[0];
-      if (registry.activeDocumentId && registry.documents[registry.activeDocumentId]) {
-        openDocument(registry.activeDocumentId);
-      } else if (latest) {
-        openDocument(latest.id);
-      } else {
-        createDocument();
-      }
+      loadState();
+      createDocument(null, true);
     }
 
     function loadState(saved = null) {
       stationChecks = saved?.stationChecks || {};
       if (Object.keys(stationChecks).some(key => Object.hasOwn(stationItems, key))) stationChecks = { 1: stationChecks };
+      for (const checks of Object.values(stationChecks)) {
+        const bi2 = checks?.BI2;
+        if (bi2 && Object.hasOwn(bi2, 'AY4')) {
+          if (!Object.hasOwn(bi2, 'AY4-230')) bi2['AY4-230'] = bi2.AY4;
+          delete bi2.AY4;
+        }
+        if (bi2 && Object.hasOwn(bi2, 'AY4-1A')) {
+          if (!Object.hasOwn(bi2, 'AY4-----')) bi2['AY4-----'] = bi2['AY4-1A'];
+          delete bi2['AY4-1A'];
+        }
+      }
       document.querySelectorAll('[data-key], [data-step-time]').forEach(el => el.value = '');
       const stationSelect = document.getElementById('metaSubstation');
       while (stationSelect.options.length > 7) stationSelect.remove(7);
@@ -2177,7 +2178,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       exportingJpg = true;
       document.getElementById('btnSaveJpg').disabled = true;
       document.getElementById('btnSaveJpgBottom').disabled = true;
-      document.getElementById('btnResultJpg').disabled = true;
       updateStationPrintButton();
       const label = button.querySelector('span');
       const originalLabel = label.textContent;
@@ -2239,7 +2239,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const link = document.createElement('a');
         link.href = url;
         const stationCode = station.split(' : ')[0].replace(/[^A-Za-z0-9_-]/g, '');
-        link.download = stationOnly ? `${exportId}-${stationCode}-Station.jpg` : buttonId === 'btnResultJpg' ? `${exportId}-Result.jpg` : `${exportId}.jpg`;
+        link.download = stationOnly ? `${exportId}-${stationCode}-Station.jpg` : `${exportId}.jpg`;
         document.body.appendChild(link);
         link.click();
         link.remove();
@@ -2252,14 +2252,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         exportingJpg = false;
         document.getElementById('btnSaveJpg').disabled = false;
         document.getElementById('btnSaveJpgBottom').disabled = false;
-        document.getElementById('btnResultJpg').disabled = false;
         updateStationPrintButton();
         label.textContent = originalLabel;
       }
     }
     document.getElementById('btnSaveJpg').addEventListener('click', () => saveJpg());
     document.getElementById('btnSaveJpgBottom').addEventListener('click', () => saveJpg(false, 'btnSaveJpgBottom'));
-    document.getElementById('btnResultJpg').addEventListener('click', () => saveJpg(false, 'btnResultJpg'));
     document.getElementById('btnPrintStation').addEventListener('click', () => saveJpg(true, 'btnPrintStation'));
     document.getElementById('metaSubstation').addEventListener('change', () => {
       renderStationItems();
