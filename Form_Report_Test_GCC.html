@@ -1072,6 +1072,55 @@
     @media screen and (max-width: 860px) {
       .sheet:not(.jpg-sheet) .station-print-actions { grid-column: 1 / -1; }
     }
+  
+    .view-switch { display: inline-flex; background: #ffffff16; border: 1px solid #ffffff45; border-radius: 9px; padding: 3px; flex-shrink: 0; }
+    .view-switch button { border: 0; border-radius: 6px; background: transparent; color: #e6f3f5; font: inherit; font-size: .78rem; font-weight: 600; padding: 7px 9px; cursor: pointer; white-space: nowrap; }
+    .view-switch button[aria-pressed="true"] { background: white; color: #164b5a; }
+    .sheet.mobile-view:not(.jpg-sheet) { max-width: 600px; margin: 12px auto; width: calc(100% - 20px); border-radius: 14px; }
+    .sheet.mobile-view .doc-header { padding: 18px 16px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .sheet.mobile-view:not(.jpg-sheet) .doc-title-group { flex: 1 1 100%; }
+    .sheet.mobile-view:not(.jpg-sheet) .doc-title-group h1 { font-size: 1.25rem; white-space: normal; line-height: 1.45; }
+    .sheet.mobile-view:not(.jpg-sheet) .doc-title-group p { font-size: .82rem; }
+    .sheet.mobile-view:not(.jpg-sheet) .doc-code-badge { order: 0; font-size: .8rem; }
+    .sheet.mobile-view:not(.jpg-sheet) .doc-header > .toolbar { flex: 0 0 100%; order: 1; margin: 0; border-top: 1px solid #ffffff38; width: 100%; }
+    .sheet.mobile-view:not(.jpg-sheet) .toolbar-inner { display: flex; flex-wrap: wrap; padding-top: 12px; gap: 12px; }
+    .sheet.mobile-view:not(.jpg-sheet) .progress-wrap { flex: 1 1 100%; flex-wrap: wrap; gap: 8px; }
+    .sheet.mobile-view:not(.jpg-sheet) .progress-track { flex: 1; width: auto; min-width: 60px; max-width: none; }
+    .sheet.mobile-view:not(.jpg-sheet) .toolbar-actions { justify-content: space-between; flex: 1 1 100%; flex-wrap: wrap; gap: 8px; }
+    .sheet.mobile-view .sheet-body { padding: 14px; }
+    .sheet.mobile-view:not(.jpg-sheet) .meta-grid { grid-template-columns: minmax(0,1fr); gap: 10px; padding: 12px; margin-bottom: 18px; }
+    .sheet.mobile-view:not(.jpg-sheet) .meta-field input, .sheet.mobile-view:not(.jpg-sheet) .meta-field select, .sheet.mobile-view .date-trigger { min-height: 46px; font-size: 16px; }
+    .sheet.mobile-view:not(.jpg-sheet) .station-print-actions { grid-column: 1; justify-content: stretch; }
+    .sheet.mobile-view .station-print-actions .btn { width: 100%; justify-content: center; min-height: 44px; }
+    .sheet.mobile-view .section-bar { align-items: flex-start; gap: 9px; }
+    .sheet.mobile-view .test-date-inline { flex-wrap: wrap; width: 100%; }
+    .sheet.mobile-view .table-wrap { overflow: visible; border: 0; }
+    .sheet.mobile-view #checklistTable { min-width: 0; width: 100%; display: block; }
+    .sheet.mobile-view #checklistTable thead { display: none; }
+    .sheet.mobile-view #checklistTable tbody { display: grid; gap: 12px; }
+    .sheet.mobile-view #checklistTable tr { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 9px; border: 1px solid #d6e3e9; border-radius: 12px; background: white; padding: 12px; }
+    .sheet.mobile-view #checklistTable tr.completed { border-color: #8ec7a3; background: #f1faf4; }
+    .sheet.mobile-view #checklistTable td { display: block; min-width: 0; padding: 0; border: 0; text-align: left; font-size: .9rem; }
+    .sheet.mobile-view #checklistTable td:nth-child(1) { grid-column: 1; grid-row: 1; display: flex; align-items: center; gap: 7px; }
+    .sheet.mobile-view #checklistTable td:nth-child(1)::before { content: 'ลำดับ'; color: #567382; font-size: .79rem; }
+    .sheet.mobile-view #checklistTable td:nth-child(2) { grid-column: 2; grid-row: 1; }
+    .sheet.mobile-view #checklistTable td:nth-child(n+3) { grid-column: 1 / -1; }
+    .sheet.mobile-view #checklistTable td:nth-child(3)::before, .sheet.mobile-view #checklistTable td:nth-child(4):not(:empty)::before, .sheet.mobile-view #checklistTable td:nth-child(5):not(:empty)::before, .sheet.mobile-view #checklistTable td:nth-child(6)::before { display: block; font-size: .75rem; font-weight: 700; color: #536e7e; margin-bottom: 5px; }
+    .sheet.mobile-view #checklistTable td:nth-child(3)::before { content: 'ทำอะไร'; }
+    .sheet.mobile-view #checklistTable td:nth-child(4):not(:empty)::before { content: 'Check item'; }
+    .sheet.mobile-view #checklistTable td:nth-child(5):not(:empty)::before { content: 'ผลที่เกิด'; }
+    .sheet.mobile-view #checklistTable td:nth-child(6)::before { content: 'Display เกี่ยวข้อง'; }
+    .sheet.mobile-view #checklistTable td:nth-child(4):empty, .sheet.mobile-view #checklistTable td:nth-child(5):empty, .sheet.mobile-view #checklistTable td:nth-child(4):has(.station-check-items:empty) { display: none; }
+    .sheet.mobile-view #checklistTable td:nth-child(7) { display: flex; align-items: center; justify-content: space-between; padding: 9px 10px; border-radius: 8px; background: #eef5f6; }
+    .sheet.mobile-view #checklistTable td:nth-child(7)::before { content: 'ทดสอบเสร็จแล้ว'; font-weight: 600; }
+    .sheet.mobile-view .station-check-items { grid-template-columns: repeat(auto-fill,minmax(98px,1fr)); }
+    .sheet.mobile-view .station-check-item { min-height: 43px; font-size: .83rem; }
+    .sheet.mobile-view .station-check-item input { width: 20px; height: 20px; flex-basis: 20px; }
+    .sheet.mobile-view .check-input { width: 26px; height: 26px; }
+    .sheet.mobile-view .time-input { min-height: 40px; font-size: 16px; }
+    .sheet.mobile-view .btn-clock { width: 40px; height: 40px; }
+    .sheet.mobile-view .bottom-grid { grid-template-columns: minmax(0,1fr) !important; }
+
   </style>
 <!-- Noto Sans Thai font license
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai)
@@ -1193,6 +1242,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </span>
       </div>
       <div class="toolbar-actions">
+        <div class="view-switch" role="group" aria-label="สลับมุมมองแบบฟอร์ม">
+          <button type="button" id="viewDesktop" aria-pressed="true">คอมพิวเตอร์</button>
+          <button type="button" id="viewMobile" aria-pressed="false">มือถือ</button>
+        </div>
         <button type="button" class="btn btn-primary" id="btnSaveJpg">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>
           <span>บันทึก JPG</span>
@@ -2070,6 +2123,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         saveState();
         const source = document.querySelector('main.sheet:not(.jpg-sheet)');
         sheet = source.cloneNode(true);
+        sheet.classList.remove('mobile-view');
         sheet.classList.add('jpg-sheet');
         const sourceInputs = Array.from(source.querySelectorAll('input, select'));
         const clonedInputs = Array.from(sheet.querySelectorAll('input, select'));
@@ -2143,6 +2197,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       saveState();
     });
 
+    const viewPreferenceKey = 'gcc_form_view';
+    function setFormView(mode, persist = true) {
+      const mobile = mode === 'mobile';
+      document.querySelector('main.sheet:not(.jpg-sheet)').classList.toggle('mobile-view', mobile);
+      document.getElementById('viewDesktop').setAttribute('aria-pressed', String(!mobile));
+      document.getElementById('viewMobile').setAttribute('aria-pressed', String(mobile));
+      if (persist) localStorage.setItem(viewPreferenceKey, mode);
+    }
+    document.getElementById('viewDesktop').addEventListener('click', () => setFormView('desktop'));
+    document.getElementById('viewMobile').addEventListener('click', () => setFormView('mobile'));
+    setFormView(localStorage.getItem(viewPreferenceKey) || (matchMedia('(max-width: 760px)').matches ? 'mobile' : 'desktop'), false);
     initializeForm();
   </script>
 </body>
