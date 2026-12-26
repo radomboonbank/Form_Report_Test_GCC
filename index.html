@@ -1233,6 +1233,27 @@
       .sheet:not(.mobile-view):not(.jpg-sheet) #checklistTable tr[data-step] td:nth-child(2) { padding-left: 8px; padding-right: 8px; }
       .sheet:not(.mobile-view):not(.jpg-sheet) #checklistTable td { overflow-wrap: anywhere; }
     }
+    .procedure-actions { display: flex; gap: 8px; flex: 0 0 auto; }
+    .procedure-button {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 54px; padding: 7px 12px; border: 1px solid #ffffff50; border-radius: 10px;
+      color: #fff; font: inherit; font-size: 12px; font-weight: 700; line-height: 1.45;
+      text-align: center; cursor: pointer; white-space: nowrap; box-shadow: 0 3px 9px #0002;
+    }
+    .procedure-button span { display: block; width: 100%; text-align: center; }
+    .procedure-transfer { background: linear-gradient(145deg, #435fc0, #29408c); }
+    .procedure-control { background: linear-gradient(145deg, #188d78, #08645d); }
+    .procedure-button:hover { filter: brightness(1.12); }
+    .procedure-button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .sheet:not(.jpg-sheet) .doc-title-group h1 { white-space: normal; }
+    @media screen and (min-width: 1250px) {
+      .sheet:not(.mobile-view):not(.jpg-sheet) .procedure-actions { order: 0; }
+      .sheet:not(.mobile-view):not(.jpg-sheet) .doc-header { gap: 14px; }
+      .sheet:not(.mobile-view):not(.jpg-sheet) .doc-header .progress-track { width: clamp(55px, 5vw, 110px); }
+    }
+    .sheet.mobile-view:not(.jpg-sheet) .procedure-actions { grid-column: 1 / -1; grid-row: 2; width: 100%; }
+    .sheet.mobile-view:not(.jpg-sheet) .procedure-button { flex: 1 1 0; min-width: 0; padding: 7px 4px; white-space: normal; }
+    .sheet.mobile-view:not(.jpg-sheet) .doc-header > .toolbar { grid-row: 3; }
   </style>
 <!-- Noto Sans Thai font license
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai)
@@ -1338,6 +1359,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="doc-title-group">
         <h1>แบบฟอร์มบันทึกขั้นตอนการทดสอบระบบ AVC / RTU</h1>
       </div>
+      <div class="procedure-actions no-export" role="group" aria-label="ขั้นตอนควบคุมแทน">
+        <button type="button" class="procedure-button procedure-transfer" id="btnTransferProcedure"><span>ขั้นตอนย้าย สฟ.แม่ข่าย</span><span>ดูแล ลูกข่าย แทน 0</span></button>
+        <button type="button" class="procedure-button procedure-control" id="btnControlProcedure"><span>ทำอะไรบ้างเมื่อ</span><span>ควบคุมแทน 0</span></button>
+      </div>
       <div class="doc-code-badge"><span class="doc-badge-label">เลขทะเบียนเอกสาร</span><strong id="registrationNumber">—</strong></div>
   <!-- Form controls -->
   <div class="toolbar no-export">
@@ -1405,17 +1430,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </section>
 
       <!-- Main Checklist Table -->
-      <div class="section-bar">
-        <h2 class="section-title">ตารางลำดับขั้นตอนการทดสอบ</h2>
-        <div class="test-date-inline">
-          <label for="metaTestDateButton">ขั้นตอน (ทดสอบวันที่):</label>
-          <div class="date-field">
-            <input type="hidden" id="metaTestDate" data-key="metaTestDate" />
-            <button type="button" class="date-trigger" id="metaTestDateButton" aria-haspopup="dialog" aria-expanded="false"><span>เลือกวันที่</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></button>
-          </div>
-        </div>
-      </div>
-
       <div class="table-wrap">
         <table id="checklistTable">
           <thead>
